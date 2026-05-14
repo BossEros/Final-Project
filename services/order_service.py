@@ -11,6 +11,7 @@ from interfaces.order_repository_interface import OrderRepositoryInterface
 from services.service_helpers import (
     generate_id,
     validate_email,
+    validate_person_name,
     validate_positive_quantity,
     validate_required_text,
 )
@@ -71,7 +72,7 @@ class OrderService:
             raise ValueError("Customer details are required.")
 
         return Customer(
-            name=validate_required_text(customer.name, "Customer name"),
+            name=validate_person_name(customer.name, "Customer name"),
             email=validate_email(customer.email),
         )
 

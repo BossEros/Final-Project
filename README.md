@@ -70,7 +70,9 @@ is ignored by `.gitignore` because it contains private credentials.
 `SMTP_FROM_EMAIL` may also be used instead of `EMAIL_FROM`.
 
 If SMTP settings are missing or invalid, the order is still saved and the email
-status is recorded as `failed` in the Orders Report.
+status is recorded as `failed` in the Orders Report. This means the system
+never loses order data due to email configuration issues — the email log simply
+reflects the delivery outcome.
 
 ## Technologies Used
 
@@ -82,6 +84,28 @@ status is recorded as `failed` in the Orders Report.
 - CSV file handling
 - SMTP email
 - `unittest`
+
+## Dictionary Usage
+
+The system uses Python dictionaries as a core data structure throughout the
+application:
+
+- **Cart storage**: `cart_quantities_by_product_id` maps `product_id` to order
+  quantity during checkout (`app.py`, `services/order_service.py`).
+- **Product lookup**: `product_choice_ids_by_label` maps display labels to
+  product IDs for the order combobox (`app.py`).
+- **Report rows**: each report row is a dictionary of field names to values,
+  used for CSV/PDF export and Treeview display (`services/report_service.py`).
+- **JSON inventory backup**: products are serialized as dictionaries when
+  writing `inventory_backup.json` (`services/file_service.py`).
+- **Sample data seeding**: product lookup by name uses a dictionary for
+  idempotent seeding (`sample_data.py`).
+- **Dashboard metrics**: metrics are returned as a dictionary from the service
+  layer to the GUI (`services/dashboard_service.py`).
+
+SQLite is used for durable, relational storage (orders, customers, products),
+while dictionaries handle in-memory data flow, cart state, and file
+serialization.
 
 ## Generated Files
 
@@ -201,10 +225,10 @@ Expected result:
 
 ### Problem 2: Customer Order
 
-Customer `Maria Santos` with email `maria@example.com` buys:
+Customer `Maria Santos` with email `maria.santos@email.com` buys:
 
-- 2 Adult Dog Dry Food 5kg
-- 3 Dental Chew Sticks Pack
+- 2 Pedigree Adult Beef and Vegetables Dry Dog Food 1.5kg
+- 3 Pedigree Dentastix Large Dog Treats 112g
 
 Expected result:
 
@@ -239,7 +263,7 @@ clear order and helps answer rubric questions without jumping around the app.
    refreshes.
 7. Open the Orders tab and enter a customer:
    - Name: `Maria Santos`
-   - Email: `maria@example.com`
+   - Email: `maria.santos@email.com`
 8. Add at least two products to the cart and click `Checkout`.
 9. Open the Products Report and show that quantity on hand decreased and
    quantity sold increased.

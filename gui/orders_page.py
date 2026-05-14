@@ -61,6 +61,8 @@ class OrdersPageMixin:
             add_item_row, textvariable=self.order_product_var,
             state="readonly", font=("Segoe UI", 9))
         self.order_product_combo.grid(row=0, column=1, sticky="ew", padx=(0, 16))
+        self.order_product_combo.bind("<<ComboboxSelected>>",
+                                      lambda _e: self.order_product_combo.selection_clear())
 
         ttk.Label(add_item_row, text="Quantity", font=("Segoe UI", 9, "bold")).grid(
             row=0, column=2, sticky="w", padx=(0, 8)

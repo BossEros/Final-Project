@@ -3,6 +3,7 @@ import uuid
 
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+PERSON_NAME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z .'\-]+$")
 
 
 def generate_id(prefix):
@@ -13,6 +14,21 @@ def validate_required_text(value, field_name):
     if not value or not value.strip():
         raise ValueError(f"{field_name} is required.")
     return value.strip()
+
+
+def validate_person_name(value, field_name):
+    clean_value = validate_required_text(value, field_name)
+
+    if len(clean_value) < 2:
+        raise ValueError(f"{field_name} must be at least 2 characters.")
+
+    if not PERSON_NAME_PATTERN.match(clean_value):
+        raise ValueError(
+            f"{field_name} must contain only letters, spaces, hyphens, "
+            f"apostrophes, or periods."
+        )
+
+    return clean_value
 
 
 def validate_email(email):
