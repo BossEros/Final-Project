@@ -145,45 +145,146 @@ class ProductInventoryApp(
     # LOGIN VIEW
     # ═══════════════════════════════════════════════════════════════════════
     def _build_login_view(self):
-        self.login_frame = ttk.Frame(self.container)
+        self.login_frame = tk.Frame(self.container, bg=CONTENT_BG)
         self.login_frame.pack(fill="both", expand=True)
 
-        # Centered card
-        card_wrapper = ttk.Frame(self.login_frame)
-        card_wrapper.place(relx=0.5, rely=0.45, anchor="center")
+        # ─── Left panel: dark branded section ──────────────────────────
+        left_panel = tk.Frame(self.login_frame, bg=SIDEBAR_BG, width=420)
+        left_panel.pack(side="left", fill="both")
+        left_panel.pack_propagate(False)
 
-        # Branding
-        ttk.Label(card_wrapper, text="🐾 Happy Paws Pet Shop",
-                  font=("Segoe UI", 20, "bold")).pack(anchor="center")
-        ttk.Label(card_wrapper, text="Pet Shop Point of Sale System",
-                  font=("Segoe UI", 11), foreground="#64748b").pack(anchor="center", pady=(0, 28))
+        # Vertically center branding content
+        brand_spacer_top = tk.Frame(left_panel, bg=SIDEBAR_BG)
+        brand_spacer_top.pack(fill="both", expand=True)
 
-        # Login form card
-        card = ttk.Labelframe(card_wrapper, text="", padding=32)
-        card.pack(ipadx=24, ipady=8)
+        brand_content = tk.Frame(left_panel, bg=SIDEBAR_BG)
+        brand_content.pack(padx=48)
+
+        tk.Label(
+            brand_content,
+            text=SIDEBAR_ICONS["brand"],
+            font=(ICON_FONT_FAMILY, 42),
+            bg=SIDEBAR_BG,
+            fg="#ffffff",
+        ).pack(anchor="w")
+        tk.Label(
+            brand_content,
+            text="Happy Paws",
+            font=("Segoe UI", 28, "bold"),
+            bg=SIDEBAR_BG,
+            fg="#ffffff",
+        ).pack(anchor="w", pady=(12, 4))
+        tk.Label(
+            brand_content,
+            text="Pet Shop",
+            font=("Segoe UI", 28),
+            bg=SIDEBAR_BG,
+            fg="#d1fae5",
+        ).pack(anchor="w")
+        tk.Label(
+            brand_content,
+            text="Point of Sale & Inventory System",
+            font=("Segoe UI", 10),
+            bg=SIDEBAR_BG,
+            fg=SIDEBAR_MUTED_FG,
+        ).pack(anchor="w", pady=(16, 0))
+
+        # Decorative separator
+        tk.Frame(brand_content, bg=STATUS_COLORS["success"], height=3, width=60).pack(
+            anchor="w", pady=(24, 16)
+        )
+
+        tk.Label(
+            brand_content,
+            text="Manage products, process orders,\nand track inventory with ease.",
+            font=("Segoe UI", 9),
+            bg=SIDEBAR_BG,
+            fg=SIDEBAR_MUTED_FG,
+            justify="left",
+        ).pack(anchor="w")
+
+        brand_spacer_bottom = tk.Frame(left_panel, bg=SIDEBAR_BG)
+        brand_spacer_bottom.pack(fill="both", expand=True)
+
+        # Version footer
+        tk.Label(
+            left_panel,
+            text="v1.0.0",
+            font=("Segoe UI", 8),
+            bg=SIDEBAR_BG,
+            fg=SIDEBAR_MUTED_FG,
+        ).pack(side="bottom", pady=(0, 16))
+
+        # ─── Right panel: login form ──────────────────────────────────
+        right_panel = tk.Frame(self.login_frame, bg=CONTENT_BG)
+        right_panel.pack(side="left", fill="both", expand=True)
+
+        # Center the form vertically and horizontally
+        form_wrapper = tk.Frame(right_panel, bg=CONTENT_BG)
+        form_wrapper.place(relx=0.5, rely=0.45, anchor="center")
+
+        # Welcome text
+        tk.Label(
+            form_wrapper,
+            text="Welcome back",
+            font=("Segoe UI", 22, "bold"),
+            bg=CONTENT_BG,
+            fg=TEXT_PRIMARY,
+        ).pack(anchor="w")
+        tk.Label(
+            form_wrapper,
+            text="Sign in to continue to your dashboard",
+            font=("Segoe UI", 10),
+            bg=CONTENT_BG,
+            fg=TEXT_MUTED,
+        ).pack(anchor="w", pady=(4, 32))
 
         self.username_var = tk.StringVar(value="admin")
         self.password_var = tk.StringVar()
 
-        # Username
-        ttk.Label(card, text="Username", font=("Segoe UI", 10, "bold")).pack(anchor="w")
-        ttk.Entry(card, textvariable=self.username_var, width=32,
-                  font=("Segoe UI", 11)).pack(fill="x", pady=(4, 16))
+        # Username field
+        tk.Label(
+            form_wrapper,
+            text="Username",
+            font=("Segoe UI", 9, "bold"),
+            bg=CONTENT_BG,
+            fg=TEXT_PRIMARY,
+        ).pack(anchor="w")
+        username_entry = ttk.Entry(
+            form_wrapper, textvariable=self.username_var,
+            width=36, font=("Segoe UI", 11),
+        )
+        username_entry.pack(fill="x", pady=(6, 20), ipady=4)
 
-        # Password
-        ttk.Label(card, text="Password", font=("Segoe UI", 10, "bold")).pack(anchor="w")
-        pw = ttk.Entry(card, textvariable=self.password_var, show="•",
-                       width=32, font=("Segoe UI", 11))
-        pw.pack(fill="x", pady=(4, 24))
-        pw.bind("<Return>", lambda e: self.login())
+        # Password field
+        tk.Label(
+            form_wrapper,
+            text="Password",
+            font=("Segoe UI", 9, "bold"),
+            bg=CONTENT_BG,
+            fg=TEXT_PRIMARY,
+        ).pack(anchor="w")
+        pw = ttk.Entry(
+            form_wrapper, textvariable=self.password_var,
+            show="\u2022", width=36, font=("Segoe UI", 11),
+        )
+        pw.pack(fill="x", pady=(6, 28), ipady=4)
+        pw.bind("<Return>", lambda _e: self.login())
 
-        # Login button
-        ttk.Button(card, text="Sign In", command=self.login,
-                   style="Primary.TButton", width=30).pack(fill="x", ipady=4)
+        # Sign In button
+        ttk.Button(
+            form_wrapper, text="Sign In", command=self.login,
+            style="Success.TButton", width=36,
+        ).pack(fill="x", ipady=6)
 
         # Hint
-        ttk.Label(card, text="Demo credentials: admin / admin123",
-                  font=("Segoe UI", 9), foreground="#94a3b8").pack(pady=(16, 0))
+        tk.Label(
+            form_wrapper,
+            text="Demo credentials:  admin / admin123",
+            font=("Segoe UI", 9),
+            bg=CONTENT_BG,
+            fg="#94a3b8",
+        ).pack(pady=(20, 0))
 
     def login(self):
         username = self.username_var.get().strip()
