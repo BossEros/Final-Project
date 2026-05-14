@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+products_report.csv
+orders_report.csv
+products_report.pdf
+orders_report.pdf

@@ -1,0 +1,170 @@
+[
+  {
+    "product_id": "PRD-C5907A92",
+    "name": "Aozi Adult Gold Dry Dog Food 2.5kg",
+    "price": 879.0,
+    "quantity_on_hand": 9,
+    "quantity_sold": 5,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-02671F1B",
+    "name": "Aozi Chicken Wet Dog Food 430g (2 cans)",
+    "price": 230.0,
+    "quantity_on_hand": 21,
+    "quantity_sold": 11,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-070E35E0",
+    "name": "Aozi Puppy Silver Dry Dog Food 2.5kg",
+    "price": 929.0,
+    "quantity_on_hand": 7,
+    "quantity_sold": 5,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-0FC62C22",
+    "name": "Doggie's Choice Tick and Flea Dog Shampoo 1L",
+    "price": 485.0,
+    "quantity_on_hand": 14,
+    "quantity_sold": 6,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-8FD64D70",
+    "name": "Doggo Rope Ball Dog Toy Small",
+    "price": 129.0,
+    "quantity_on_hand": 25,
+    "quantity_sold": 10,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-5B7F454C",
+    "name": "Earth Rated Plant-Based Dog Grooming Unscented Pet Wipes 100s",
+    "price": 649.0,
+    "quantity_on_hand": 13,
+    "quantity_sold": 3,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-B2B7073C",
+    "name": "Earth Rated Poop Bag Dispenser with Unscented Poop Bags",
+    "price": 399.0,
+    "quantity_on_hand": 20,
+    "quantity_sold": 3,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-71D57B10",
+    "name": "Eros Dog Food 10KG",
+    "price": 500.0,
+    "quantity_on_hand": 9,
+    "quantity_sold": 1,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-2CDA4788",
+    "name": "Fancy Feast Classic Liver and Chicken Wet Cat Food 85g (12 cans)",
+    "price": 744.0,
+    "quantity_on_hand": 11,
+    "quantity_sold": 3,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-D34AAFE0",
+    "name": "M-Pets Flash Retractable 3m Dog Leash White Orange",
+    "price": 899.0,
+    "quantity_on_hand": 7,
+    "quantity_sold": 3,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-114220CE",
+    "name": "Pedigree Adult Beef Wet Dog Food 400g (3 cans)",
+    "price": 348.0,
+    "quantity_on_hand": 36,
+    "quantity_sold": 0,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-0E4D39B7",
+    "name": "Pedigree Adult Beef and Vegetables Dry Dog Food 1.5kg",
+    "price": 299.0,
+    "quantity_on_hand": 15,
+    "quantity_sold": 9,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-8D4F917A",
+    "name": "Pedigree Adult Chicken Chunks in Gravy Wet Dog Food 130g (12 pouches)",
+    "price": 429.0,
+    "quantity_on_hand": 22,
+    "quantity_sold": 6,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-2244EC95",
+    "name": "Pedigree Adult Chicken and Vegetables Dry Dog Food 3kg",
+    "price": 546.0,
+    "quantity_on_hand": 15,
+    "quantity_sold": 3,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-741DE7DA",
+    "name": "Pedigree Dentastix Large Dog Treats 112g",
+    "price": 200.0,
+    "quantity_on_hand": 21,
+    "quantity_sold": 9,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-97E04F01",
+    "name": "Pedigree Puppy Chicken and Egg with Milk Dry Dog Food 2.7kg",
+    "price": 579.0,
+    "quantity_on_hand": 13,
+    "quantity_sold": 3,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-855DB6C6",
+    "name": "Pedigree Tasty Bites Chewy Bones Beef Dog Treats 50g",
+    "price": 104.0,
+    "quantity_on_hand": 33,
+    "quantity_sold": 9,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-533D35F7",
+    "name": "Whiskas Adult Chicken Wet Cat Food 80g (14 pouches)",
+    "price": 392.0,
+    "quantity_on_hand": 26,
+    "quantity_sold": 0,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-97737D4F",
+    "name": "Whiskas Adult Ocean Fish Wet Cat Food 400g (3 cans)",
+    "price": 345.0,
+    "quantity_on_hand": 24,
+    "quantity_sold": 6,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-53228921",
+    "name": "Whiskas Adult Tuna Dry Cat Food 1.2kg",
+    "price": 294.0,
+    "quantity_on_hand": 20,
+    "quantity_sold": 2,
+    "is_active": true
+  },
+  {
+    "product_id": "PRD-5363DC54",
+    "name": "Whiskas Junior Ocean Fish with Milk Dry Cat Food 1.1kg",
+    "price": 337.0,
+    "quantity_on_hand": 18,
+    "quantity_sold": 0,
+    "is_active": true
+  }
+]
